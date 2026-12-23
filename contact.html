@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0407">
+  <!-- 5 บรรทัดนี้มาจากหัวข้อ share ใน data.js: แก้ที่นั่น แล้วดับเบิลคลิก update-share.bat -->
+  <title data-th-page="ติดต่อเรา" data-en-page="Contact">ติดต่อเรา | AI Center | คณะวิศวกรรมศาสตร์ มหาวิทยาลัยทักษิณ</title>
+  <meta name="description" content="ศูนย์ปัญญาประดิษฐ์ (AI Center) คณะวิศวกรรมศาสตร์ มหาวิทยาลัยทักษิณ วิทยาเขตพัทลุง: อบรม วิจัย และบริการวิชาการด้าน AI">
+  <meta property="og:title" content="ติดต่อเรา | AI Center | คณะวิศวกรรมศาสตร์ มหาวิทยาลัยทักษิณ">
+  <meta property="og:description" content="ศูนย์ปัญญาประดิษฐ์ (AI Center) คณะวิศวกรรมศาสตร์ มหาวิทยาลัยทักษิณ วิทยาเขตพัทลุง: อบรม วิจัย และบริการวิชาการด้าน AI">
+  <meta property="og:image" content="images/share.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%239e0505'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='31' font-weight='700' fill='%23fff' text-anchor='middle'%3EAI%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- media="print" until loaded: a slow answer from Google must not keep the page blank -->
+  <link href="https://fonts.googleapis.com/css2?family=Pridi:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <script>
+    // Apply the saved theme, else the system's, before first paint so the page doesn't flash
+    try { document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); } catch (e) {}
+    // Motion: ?motion=full (for previewing), else the visitor's choice from the button on the page, else the system setting
+    try { var motion = localStorage.getItem('motion'); } catch (e) {}
+    if (/[?&]motion=full\b/.test(location.search) || (motion ? motion === 'full' : !matchMedia('(prefers-reduced-motion: reduce)').matches)) document.documentElement.dataset.motion = 'full';
+    // a typing mistake in data.js stops the whole file, so remember the line for the message at the top of the page
+    addEventListener('error', function (e) { if (/data\.js/.test(e.filename)) window.dataError = e.lineno; });
+    // .scrub turns on the hero's scroll scene; landscape phones are too short for it, and browsers without scroll timelines can't play it: they keep the plain hero
+    function setScrub() { document.documentElement.classList.toggle('scrub', document.documentElement.dataset.motion === 'full' && innerHeight >= 560 && innerWidth >= 340 && CSS.supports('animation-timeline: view()')); }
+    setScrub();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-en="Skip to content">ข้ามไปยังเนื้อหา</a>
+
+  <noscript><p class="draft-bar">หน้านี้ต้องเปิดใช้ JavaScript เพื่อแสดงข้อมูลของศูนย์</p></noscript>
+  <!-- ข้อมูลของศูนย์ทั้งหมดอยู่ใน data.js หน้านี้มีแต่โครง main.js เป็นตัวเติมข้อมูลลงโครง -->
+  <div class="draft-bar" role="note"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="AI Center หน้าแรก" data-en-aria-label="AI Center home">
+        <span class="brand-mark" aria-hidden="true">AI</span>
+        <span class="brand-text">
+          <strong class="short"></strong>
+          <small data-en="Faculty of Engineering, Thaksin University">คณะวิศวกรรมศาสตร์ มหาวิทยาลัยทักษิณ</small>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only" data-en="Open menu">เปิดเมนู</span>
+        <span class="bars" aria-hidden="true"></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="เมนูหลัก" data-en-aria-label="Main menu">
+        <ul>
+          <li><a href="index.html#team" data-en="Team">ทีมงาน</a></li>
+          <li><a href="index.html#about" data-en="About">เกี่ยวกับเรา</a></li>
+          <li><a href="index.html#services" data-en="Services">บริการ</a></li>
+          <li><a href="index.html#projects" data-en="Projects">โครงการ</a></li>
+          <li><a href="index.html#news" data-en="News">ข่าวสาร</a></li>
+          <li><a href="https://engineering.tsu.ac.th/" target="_blank" rel="noopener" title="เว็บไซต์คณะวิศวกรรมศาสตร์ มหาวิทยาลัยทักษิณ" data-en-title="Faculty of Engineering, Thaksin University website"><span data-en="Engineering">คณะวิศวฯ</span> <span aria-hidden="true">↗</span><span class="sr-only" data-en="(opens in a new tab)">(เปิดในแท็บใหม่)</span></a></li>
+          <li><a href="contact.html" aria-current="page" class="nav-cta" data-en="Contact">ติดต่อเรา</a></li>
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <button class="tool-btn lang-btn" type="button" lang="en" aria-label="Switch to English"
+          data-en="ไทย" data-en-lang="th" data-en-aria-label="เปลี่ยนเป็นภาษาไทย">EN</button>
+        <button class="tool-btn theme-btn" type="button" aria-pressed="false"
+          aria-label="โทนสว่าง" title="โทนสว่าง" data-en-aria-label="Light theme" data-en-title="Light theme">
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section contact" aria-labelledby="contact-title">
+      <div class="scene" aria-hidden="true"></div>
+      <div class="container">
+        <p class="eyebrow" data-en="Contact us">ติดต่อเรา</p>
+        <h1 id="contact-title" data-en="Bring us your engineering problem">มีโจทย์วิศวกรรม <span class="nw">เอามาคิดด้วยกัน</span></h1>
+        <div class="contact-actions"></div>
+      </div>
+    </section>
+
+    <section class="section channels" aria-labelledby="channels-title">
+      <div class="container">
+        <h2 id="channels-title" data-en="How to reach us">ช่องทางติดต่อ</h2>
+        <dl class="contact-list"></dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="index.html" aria-label="AI Center หน้าแรก" data-en-aria-label="AI Center home">
+        <span class="brand-mark" aria-hidden="true">AI</span>
+        <span class="brand-text">
+          <strong class="short"></strong>
+          <small data-en="Faculty of Engineering, Thaksin University">คณะวิศวกรรมศาสตร์ มหาวิทยาลัยทักษิณ</small>
+        </span>
+      </a>
+      <nav aria-label="เมนูท้ายเว็บ" data-en-aria-label="Footer menu">
+        <ul>
+        <li><a href="index.html#team" data-en="Team">ทีมงาน</a></li>
+        <li><a href="index.html#about" data-en="About">เกี่ยวกับเรา</a></li>
+        <li><a href="index.html#services" data-en="Services">บริการ</a></li>
+        <li><a href="index.html#projects" data-en="Projects">โครงการ</a></li>
+        <li><a href="index.html#news" data-en="News">ข่าวสาร</a></li>
+        <li><a href="https://engineering.tsu.ac.th/" target="_blank" rel="noopener" title="เว็บไซต์คณะวิศวกรรมศาสตร์ มหาวิทยาลัยทักษิณ" data-en-title="Faculty of Engineering, Thaksin University website"><span data-en="Engineering">คณะวิศวฯ</span> <span aria-hidden="true">↗</span><span class="sr-only" data-en="(opens in a new tab)">(เปิดในแท็บใหม่)</span></a></li>
+        <li><a href="contact.html" aria-current="page" data-en="Contact">ติดต่อเรา</a></li>
+        </ul>
+      </nav>
+      <button class="motion-btn" type="button"></button>
+    </div>
+    <p class="copyright"></p>
+    <p class="footer-word" aria-hidden="true"></p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

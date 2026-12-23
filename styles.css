@@ -1,0 +1,1080 @@
+/* Colors: the Faculty of Engineering's crimson (#9e0505, from its website and building sign) with the orange of the TSU logo as fire */
+:root {
+  /* fonts for the whole site; a new one also has to be named in the Google Fonts link of both pages */
+  --display: "Pridi", "Noto Serif Thai", Georgia, serif; /* headings and numbers */
+  --text: "Sarabun", "Noto Sans Thai", system-ui, sans-serif;
+  color-scheme: dark;
+  --bg: #0c0407;
+  --bg-rgb: 12, 4, 7;    /* --bg as channels, for see-through layers */
+  --alt: #15070b;
+  --ink: #f5e9e6;
+  --ink-2: #dfccc8;
+  --heading: #fff6f3;
+  --muted: #bba29e;
+  --line: rgba(255, 170, 150, .15);
+  --accent: #ff6a55;     /* crimson, lightened to read as text on the dark background */
+  --accent-2: #ffb14a;   /* orange */
+  --a-rgb: 235, 45, 35;  /* glow colors as channels, also read by main.js */
+  --b-rgb: 255, 150, 50;
+  --ember: #ffc07a;
+  --wash: 1;             /* strength of the large background glows */
+  --grad: linear-gradient(135deg, #9e0505, #d62410); /* fills, the same in both themes with white text on them */
+  --on-grad: #fff;
+  --hover: rgba(255, 255, 255, .07);
+  --panel: #17080c;      /* mobile menu */
+  --card-bg: linear-gradient(180deg, rgba(255, 190, 170, .07), rgba(255, 190, 170, .02));
+  --surface: rgba(255, 190, 170, .05);
+  --footer: #080204;
+  --radius: 16px;
+  --header-h: 68px;
+}
+
+/* Light theme: same design on a light palette. data-theme is set by the <head> script and main.js */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #fffaf8;
+  --bg-rgb: 255, 250, 248;
+  --alt: #fdf0ec;
+  --ink: #2b1719;
+  --ink-2: #4a2c2e;
+  --heading: #23080a;
+  --muted: #755a5a;
+  --line: rgba(110, 10, 10, .15);
+  --accent: #9e0505;     /* the faculty's crimson as is */
+  --accent-2: #b8400a;
+  --a-rgb: 190, 20, 15;
+  --b-rgb: 225, 100, 20;
+  --ember: #c2410c;
+  --wash: .45;
+  --hover: rgba(110, 10, 10, .07);
+  --panel: #fff;
+  --menu-shadow: .12;
+  --card-bg: #fff;
+  --surface: #fff;
+  --footer: #f7e4df;
+}
+[data-theme="light"] .todo { background: rgba(245, 158, 11, .14); color: #92400e; border-bottom-color: #d97706; }
+[data-theme="light"] .draft-bar { background: #fffbeb; border-bottom-color: #fcd34d; color: #92400e; }
+[data-theme="light"] .hero h1 .short { filter: none; }
+[data-theme="light"] .btn-ghost { border-color: rgba(110, 10, 10, .3); }
+[data-theme="light"] .card:hover { box-shadow: 0 18px 40px -16px rgba(110, 10, 10, .35); }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+}
+
+body {
+  margin: 0;
+  font-family: var(--text);
+  font-size: 18px;
+  line-height: 1.8; /* Thai vowels and tone marks clip at tight line-heights */
+  color: var(--ink);
+  background: var(--bg);
+}
+
+::selection { background: rgba(var(--a-rgb), .3); }
+
+h1, h2, h3 {
+  font-family: var(--display);
+  line-height: 1.4;
+  margin: 0 0 .5em;
+  color: var(--heading);
+}
+h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+h3 { font-size: 1.15rem; font-weight: 600; }
+p { margin: 0 0 1em; }
+a { color: var(--accent); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.container {
+  width: min(1120px, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute; left: 1rem; top: -100px; z-index: 100;
+  background: var(--grad); color: var(--on-grad); padding: .5rem 1rem; border-radius: 8px;
+}
+.skip-link:focus { top: 1rem; }
+
+/* Marks what data.js is still missing; only shown while draft is true */
+.todo {
+  background: rgba(251, 191, 36, .12);
+  color: #fcd34d;
+  border-bottom: 1.5px dashed #f59e0b;
+  padding: 0 .3em;
+  border-radius: 4px;
+  font-size: .92em;
+}
+
+.draft-bar {
+  background: #1a1306;
+  border-bottom: 1px solid #78350f;
+  color: #fcd34d;
+  text-align: center;
+  font-size: .9rem;
+  padding: .4rem 1rem;
+}
+
+/* Header */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(var(--bg-rgb), .72);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.site-header::before { /* the lower edge is a ruler */
+  content: ""; position: absolute; inset: auto 0 0; height: 9px; color: var(--muted); opacity: .45; pointer-events: none;
+  background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 50px) bottom / 100% 9px no-repeat, repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 10px) bottom / 100% 4px no-repeat;
+}
+@supports (animation-timeline: scroll()) { /* how far down the page you are, along the ruler */
+  .site-header::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 3px; transform-origin: 0 50%;
+    background: linear-gradient(90deg, #9e0505, var(--accent), var(--accent-2));
+    transform: scaleX(0); /* stays hidden when animations are off */
+    animation: read linear both; animation-timeline: scroll(root);
+  }
+}
+.header-inner {
+  min-height: var(--header-h);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+.brand {
+  display: flex; align-items: center; gap: .75rem;
+  text-decoration: none; color: var(--ink);
+  margin-right: auto; /* pushes the menu and buttons to the right */
+}
+.brand-mark {
+  display: grid; place-items: center;
+  width: 42px; height: 42px; border-radius: 12px;
+  background: var(--grad);
+  color: var(--on-grad); font-family: var(--display); font-weight: 700;
+  box-shadow: 0 0 20px rgba(var(--a-rgb), .4);
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1.4; }
+.brand-text strong { font-family: var(--display); font-size: 1.1rem; color: var(--heading); }
+.brand-text small { color: var(--muted); font-size: .8rem; }
+
+.site-nav ul {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; align-items: center; gap: .25rem;
+}
+.site-nav a {
+  display: block; position: relative; padding: .45rem .8rem; border-radius: 4px;
+  color: var(--ink-2); text-decoration: none; font-weight: 500;
+  transition: color .2s;
+}
+.site-nav a:hover { color: var(--heading); }
+.site-nav a:not(.nav-cta)::after { /* a dimension line under the link */
+  content: ""; position: absolute; inset: auto .8rem 0; height: 9px; border-inline: 1px solid; color: var(--accent);
+  background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat; transform: scaleX(0); transition: transform .25s ease-out;
+}
+.site-nav a:is(:hover, :focus-visible)::after { transform: none; }
+.site-nav .nav-cta {
+  background: var(--grad);
+  color: var(--on-grad);
+}
+.site-nav .nav-cta:hover { color: var(--on-grad); filter: brightness(1.15); }
+
+.nav-toggle {
+  display: none;
+  width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 10px;
+  background: transparent; cursor: pointer;
+}
+.bars, .bars::before, .bars::after {
+  display: block; width: 20px; height: 2px; background: var(--ink);
+  margin-inline: auto; position: relative; content: "";
+}
+.bars::before { position: absolute; top: -6px; }
+.bars::after { position: absolute; top: 6px; }
+
+/* Language and theme buttons: after the menu in the markup, so keyboard order matches the screen */
+.header-tools { display: flex; gap: .5rem; }
+.tool-btn {
+  display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0 .5rem;
+  border: 1px solid var(--line); border-radius: 10px; background: transparent;
+  color: var(--ink-2); font: 600 .95rem/1 var(--text); cursor: pointer;
+  transition: color .2s, background .2s;
+}
+.tool-btn:hover { color: var(--heading); background: var(--hover); }
+.tool-btn svg { width: 18px; height: 18px; }
+.theme-btn .i-moon, [data-theme="light"] .theme-btn .i-sun { display: none; }
+[data-theme="light"] .theme-btn .i-moon { display: block; }
+
+/* Hero */
+.hero-pin {
+  --glow-x: min(74%, 50% + 283px); --glow-y: 50%; /* the chip's center: glow and rays come from behind it */
+  position: relative;
+  overflow: hidden;
+  min-height: min(88vh, 820px);
+  display: flex; align-items: center;
+  background:
+    radial-gradient(45% 60% at var(--glow-x) var(--glow-y), rgba(var(--a-rgb), calc(.42 * var(--wash))), transparent 72%),
+    radial-gradient(70% 45% at 50% 112%, rgba(var(--b-rgb), calc(.34 * var(--wash))), transparent 72%),
+    var(--bg);
+}
+.hero-rays { /* light rays turning behind the chip */
+  position: absolute; left: var(--glow-x); top: var(--glow-y); width: 120vmax; height: 120vmax; margin: -60vmax 0 0 -60vmax;
+  background: repeating-conic-gradient(rgba(var(--a-rgb), .3) 0 2deg, transparent 6deg 13deg, rgba(var(--b-rgb), .2) 15deg 16deg, transparent 20deg 30deg);
+  -webkit-mask: radial-gradient(closest-side, #000, transparent 75%); mask: radial-gradient(closest-side, #000, transparent 75%);
+  animation: turn 80s linear infinite; pointer-events: none;
+}
+.hero-canvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+.hero-pin::after { /* keeps the headline readable over the network */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(var(--bg-rgb), .9) 0%, rgba(var(--bg-rgb), .45) 55%, transparent 100%);
+}
+.nw { white-space: nowrap; } /* browsers split some Thai compounds like คำปรึกษา */
+.hero-inner {
+  position: relative; z-index: 2; padding: clamp(4rem, 10vw, 7rem) 0;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 3rem;
+}
+.hero-copy > *, .hero .lead, .hero-actions { max-width: 720px; animation: fade-up .9s cubic-bezier(.2, .7, .2, 1) both; }
+.hero h1 { animation-delay: .12s; }
+.hero .lead { animation-delay: .24s; }
+.hero-actions { animation-delay: .36s; }
+.hero-copy, .hero .lead, .hero-actions { grid-column: 1; }
+
+.hero h1 { font-size: clamp(2.3rem, 6vw, 4rem); }
+.hero h1 .short {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent));
+  background-size: 200% auto;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 22px rgba(var(--a-rgb), .35));
+  animation: shimmer 6s linear infinite;
+}
+.hero .lead { text-wrap: pretty; font-size: 1.15rem; color: var(--ink-2); }
+.hero .todo { font-size: .85rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+
+/* Registered so they can be transitioned or animated: --rx is the chip's tilt and --hz the extra turn, both set by main.js on hover */
+@property --rx { syntax: "<angle>"; inherits: true; initial-value: 55deg; }
+@property --hz { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+@property --ga { syntax: "<angle>"; inherits: true; initial-value: 0deg; } /* light running around the card borders */
+
+/* Hero chip: a CPU that splits into its layers, CSS 3D with photo textures from images/.
+   Split is the base state, so reduced motion shows it finished; the scroll scene below plays it open instead.
+   Layout numbers come from the tilt: sin 55deg = .819 (lift per px of z), diamond half-height = .4056 x side */
+.chip {
+  --s: 180px;                   /* board side */
+  --hw: calc(var(--s) * .7071); /* half the diamond's width */
+  position: relative;
+  grid-column: 2; grid-row: 1 / span 3;
+  width: calc(var(--hw) * 2 + 150px);
+  height: calc(var(--s) * 1.81);
+  animation: chip-in .8s ease both, chip-float 6s ease-in-out 2.2s infinite alternate;
+  transition: --rx .6s cubic-bezier(.2, .7, .2, 1), --hz .6s cubic-bezier(.2, .7, .2, 1);
+}
+.chip::after { /* glow on the floor under the stack */
+  content: ""; position: absolute; z-index: -1;
+  left: 0; width: calc(var(--hw) * 2);
+  top: calc(var(--s) * 1.15); height: calc(var(--s) * .6);
+  background: radial-gradient(closest-side, rgba(var(--a-rgb), .3), transparent);
+}
+.chip-stage {
+  position: absolute;
+  left: calc(var(--hw) - var(--s) / 2);
+  top: calc(var(--s) * .839); /* puts the board's center at 1.339 x side */
+  width: var(--s); height: var(--s);
+  transform: rotateX(var(--rx)) rotateZ(calc(-45deg + var(--hz)));
+  transform-style: preserve-3d;
+}
+/* Each part, shared by its layer and its label. --zf: height when split, --z0: when closed (both x side),
+   --k: size relative to the board, --d: how late it starts to lift, so the lid leads and layers never cross */
+.layer-lid, .lab-lid { --zf: 1.14; --z0: .12; --k: .82; --d: 0; --i: 0; }
+.layer-die, .lab-die { --zf: .76; --z0: .08; --k: .5; --d: .2; --i: 1; }
+.layer-board, .lab-board { --zf: .38; --z0: .05; --k: 1; --d: .4; --i: 2; }
+.layer-pins, .lab-pins { --zf: 0; --z0: 0; --k: 1; --d: .4; --i: 3; }
+.layer, .chip-labels li { --h: calc(var(--s) * var(--zf)); }
+.layer {
+  --t: 8px; /* thickness */
+  position: absolute;
+  inset: calc(var(--s) * (1 - var(--k)) / 2);
+  border-radius: 6px;
+  transform-style: preserve-3d;
+  transform: translateZ(var(--h));
+  animation: explode 1.3s cubic-bezier(.2, .7, .2, 1) .6s both;
+}
+.layer::before, .layer::after { content: ""; position: absolute; background: var(--side); }
+.layer i { position: absolute; background: var(--side); }
+/* Four edges folded down give each layer its thickness from every side */
+.layer::before { left: 0; right: 0; top: 100%; height: var(--t); transform-origin: top; transform: rotateX(-90deg); }
+.layer::after { top: 0; bottom: 0; right: 100%; width: var(--t); transform-origin: right; transform: rotateY(-90deg); }
+.layer i:nth-child(1) { left: 0; right: 0; bottom: 100%; height: var(--t); transform-origin: bottom; transform: rotateX(90deg); }
+.layer i:nth-child(2) { top: 0; bottom: 0; left: 100%; width: var(--t); transform-origin: left; transform: rotateY(90deg); }
+
+.layer-pins {
+  --t: 6px; --side: #35100c;
+  background: url(images/chip-pins.jpg) center / cover;
+}
+.layer-board {
+  --side: #5a0a0a;
+  background: url(images/chip-board.jpg) center / cover;
+}
+.layer-die {
+  --t: 4px; --side: #6b1210;
+  border-radius: 2px;
+  background: url(images/chip-die.jpg) center / cover;
+  box-shadow: 0 0 24px rgba(var(--a-rgb), .6);
+}
+.layer-lid {
+  --t: 6px; --side: #7d858f;
+  display: grid; place-items: center;
+  /* A light band that slides across the metal as the chip turns */
+  background:
+    linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, .45) 50%, transparent 60%)
+      calc(50% - sin(var(--hz)) * 90%) 0 / 250% 100% no-repeat,
+    url(images/chip-lid.jpg) center / cover;
+}
+.layer-lid b { /* laser-etched marking, like the print on a real heat spreader */
+  font: 600 calc(var(--s) * .26) / 1 var(--display);
+  color: rgba(38, 44, 54, .6);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .5);
+}
+
+/* Fire through the core: a sheet standing on the board's center, always facing the viewer, as tall as the split */
+.beam {
+  --w: calc(var(--s) * .3);
+  position: absolute; left: calc(50% - var(--w) / 2); top: calc(50% - var(--s) * 1.14);
+  width: var(--w); height: calc(var(--s) * 1.14);
+  transform-origin: 50% 100%; transform: rotateZ(calc(45deg - var(--hz))) rotateX(-90deg);
+  overflow: hidden;
+  animation: fire .4s 1.5s backwards; /* lit once the layers have parted, or it would cut through the lid */
+  background: linear-gradient(90deg, transparent, rgba(var(--a-rgb), .75) 32%, #fff0d2 47% 53%, rgba(var(--a-rgb), .75) 68%, transparent);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 40% 60%, transparent); mask: linear-gradient(90deg, transparent, #000 40% 60%, transparent);
+}
+.beam::before { /* stripes running up the fire */
+  content: ""; position: absolute; inset: 0 0 -40px;
+  background: repeating-linear-gradient(0deg, transparent 0 14px, rgba(255, 236, 200, .55) 18px 20px, transparent 24px 40px);
+  animation: beam 1.1s linear infinite;
+}
+.gears {
+  position: absolute; z-index: -1; overflow: visible;
+  left: calc(var(--hw) - var(--s) * 1.15); top: calc(var(--s) * .189); width: calc(var(--s) * 2.3); height: calc(var(--s) * 2.3);
+  transform: rotateX(var(--rx));
+  fill: none; stroke: rgba(var(--a-rgb), .75); stroke-width: .9;
+}
+:is(.gears, .wheel) path { fill: rgba(var(--a-rgb), .1); }
+:is(.gears, .wheel) .ticks { stroke: rgba(var(--b-rgb), .8); stroke-width: 3; stroke-dasharray: 1 5.2; }
+.gear-small { transform: rotate(15deg); } /* half the teeth, so twice the speed the other way */
+.gear-big > g { animation: turn 60s linear infinite; }
+.gear-small > g { animation: turn 30s linear infinite reverse; }
+.wave { /* shockwave on the floor while the chip opens or closes */
+  position: absolute; left: calc(var(--hw) - var(--s) / 2); top: calc(var(--s) * .839); width: var(--s); height: var(--s);
+  border-radius: 50%; border: 3px solid rgba(var(--b-rgb), .95);
+  box-shadow: 0 0 36px rgba(var(--a-rgb), .9), inset 0 0 36px rgba(var(--a-rgb), .7);
+  transform: rotateX(var(--rx)); opacity: 0;
+  pointer-events: none;
+}
+
+/* Labels stay flat beside the stack. Each one follows its layer's center as the chip tilts:
+   center y = board center (1.339 x side) - sin(tilt) x the layer's height */
+.chip-labels { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; z-index: -1; } /* behind the chip, which covers the ends of the leader lines */
+.chip-labels li {
+  position: absolute;
+  left: calc(var(--hw) * 2 + 28px);
+  top: calc(var(--s) * 1.339 - sin(var(--rx)) * var(--h));
+  margin-top: -.7em; /* half its height */
+  white-space: nowrap;
+  font: 500 .95rem / 1.4 var(--display); color: var(--ink-2);
+  animation: label-in .5s ease both;
+  animation-delay: calc(1.6s + var(--i) * .1s);
+}
+.chip-labels li::before { /* leader line, long enough to reach the layer however it is turned */
+  content: ""; position: absolute; top: 50%;
+  right: calc(100% + 8px);
+  width: calc(var(--hw) + 20px - var(--s) / 2 * var(--k));
+  border-top: 1px dashed rgba(var(--a-rgb), .55);
+}
+.chip-labels li > b { color: var(--accent); margin-right: .4em; }
+
+/* Scroll scene (html.scrub, set in the <head>). .hero is taller than the screen and .hero-pin stays put inside it.
+   The animations on the --hero timeline follow the scroll position without any script, so the chip keeps turning smoothly
+   while the rest of the page is busy. For that they may only change opacity, transform, translate and scale.
+   The first quarter opens the chip, then each layer gets an equal share: main.js marks the current one with .on */
+.hero-word, .caps, .hero-cue { display: none; }
+.scrub .hero { view-timeline: --hero; view-timeline-inset: var(--pin-top, var(--header-h)) 0; overflow-anchor: none; } /* the moving chip must not make the browser correct the scroll position */
+.scrub .hero::after { content: ""; display: block; height: 200svh; } /* how long the scene lasts */
+.scrub .hero-pin {
+  --s: min(300px, 25vw, (100svh - 190px) / 1.81); /* the split chip is 1.81 x side tall */
+  --pin-h: calc(100svh - var(--header-h)); /* main.js corrects it when the text needs more */
+  --rest-y: calc(var(--pin-h) * .4); --open-y: calc(var(--pin-h) * .45); /* chip center, closed and split */
+  --rise: calc(var(--open-y) - var(--rest-y));
+  --glow-x: 50%; --glow-y: var(--rest-y);
+  background: radial-gradient(70% 45% at 50% 112%, rgba(var(--b-rgb), calc(.34 * var(--wash))), transparent 72%), var(--bg);
+  position: sticky; top: var(--pin-top, var(--header-h));
+  min-height: calc(100svh - var(--header-h));
+}
+.scrub .hero-pin::before { /* the glow behind the chip, apart from the background so it can move with the chip */
+  content: ""; position: absolute; left: 0; right: 0; top: calc(var(--rest-y) - var(--pin-h) * .45); height: calc(var(--pin-h) * .9); pointer-events: none;
+  background: radial-gradient(45% 66.7% at 50% 50%, rgba(var(--a-rgb), calc(.42 * var(--wash))), transparent 72%);
+  animation: follow linear both;
+}
+.scrub .hero-pin::after { background: linear-gradient(0deg, rgba(var(--bg-rgb), .85), transparent 60%); }
+.scrub .hero .hero-rays { animation: turn 80s linear infinite, rays linear both; animation-timeline: auto, --hero; }
+.scrub .hero-word {
+  display: block; position: absolute; left: 0; right: 0; top: 4%; text-align: center; white-space: nowrap;
+  margin: -.3em 0 0; padding: .3em 0 .2em; /* room for Thai marks above and below: the gradient only paints inside the box */
+  font: 700 min(157vw / var(--len), 36svh) / 1.15 var(--display);
+  background: linear-gradient(180deg, var(--accent-2) 18%, #e02a18 52%, #9e0505 81%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: word linear both;
+}
+/* Light passing over the word: a slanted window slides across while the bright copy inside it slides back by as much, so the copy
+   stays on the letters. Both are plain moves, which the graphics chip does alone */
+.hero-word i, .hero-word i::before { position: absolute; inset: 0; animation: shine 6s ease-in-out 1.5s infinite both; }
+.hero-word i {
+  --from: -100%; --to: 100%; overflow: hidden; font-style: normal; padding: inherit;
+  -webkit-mask: linear-gradient(100deg, transparent 32%, #000 50%, transparent 68%); mask: linear-gradient(100deg, transparent 32%, #000 50%, transparent 68%);
+}
+.hero-word i::before { content: attr(data-word); --from: 100%; --to: -100%; padding: inherit; color: rgba(255, 244, 225, .9); }
+.scrub .step-word { /* one outlined word per layer */
+  font-size: min(130vw / var(--len), 32svh); background: none; animation: none;
+  -webkit-text-stroke: 2px rgba(var(--a-rgb), .85);
+  opacity: 0; scale: 1.15; transition: opacity .45s, scale .7s cubic-bezier(.2, .7, .2, 1);
+}
+.scrub .step-word.on { opacity: 1; scale: 1; }
+.scrub .hero-inner {
+  align-self: stretch;
+  grid-template: 1fr auto / 1fr 1fr; align-items: end; column-gap: calc(var(--s) * 1.1);
+  padding: 1.5rem 0 calc(3.5rem + var(--bar-h, 0px));
+}
+.scrub :is(.hero-copy, .lead, .caps) { position: relative; z-index: 1; }
+.scrub :is(.hero-copy, .lead, .caps p, .caps strong, .chip-labels) { /* readable over the gears */
+  text-shadow: 0 0 3px var(--bg), 0 0 8px var(--bg), 0 0 16px var(--bg);
+}
+.scrub .gears { transition: opacity .5s; }
+.scrub .stepping .gears { opacity: .5; }
+.scrub .hero-copy { grid-row: 1 / span 2; }
+.scrub .hero .lead { grid-area: 1 / 2; font-size: 1rem; line-height: 1.7; margin: 0; }
+.scrub .hero-actions { grid-area: 2 / 2; margin-top: 1.25rem; position: relative; z-index: 1; } /* above the chip's box, so its corner can't block a click */
+.scrub .hero-actions { animation: fade-up .9s cubic-bezier(.2, .7, .2, 1) .36s both, drop linear both; animation-timeline: auto, --hero; }
+.scrub .caps { animation: drop linear both; }
+.scrub :is(.hero-copy, .hero-cue), .scrub .hero .lead > * { animation: gone linear both; }
+.scrub .hero h1 { font-size: clamp(2.2rem, 3.9vw, 2.8rem); margin: 0; }
+.scrub .hero h1 .short { /* .hero-word shows it; screen readers still get it here */
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); animation: none; filter: none;
+}
+.scrub .chip {
+  --s: inherit;
+  position: absolute; grid-area: auto; left: calc(50% - var(--hw)); width: calc(var(--hw) * 2); margin: 0;
+  /* closed, the stack's center is 1.29 x side down its box; split, it is the box's own center */
+  --down: calc(var(--rise) + var(--s) * .385);
+  top: calc(var(--rest-y) - var(--s) * 1.29); transform-origin: 50% 71%;
+  /* on load the layers come together (the assemble animations); scrolling takes them apart */
+  animation: chip-in .8s ease both, chip-float 6s ease-in-out 2.2s infinite alternate, chip-open linear both, assemble 1.5s cubic-bezier(.6, 0, .2, 1) .2s backwards;
+  animation-timeline: auto, auto, --hero, auto;
+}
+.scrub .chip-stage { animation: spin linear both; }
+.scrub .layer { animation: explode linear both, assemble-layer 1.5s cubic-bezier(.6, 0, .2, 1) .2s backwards; animation-timeline: --hero, auto; }
+.scrub .layer-lid { animation: explode linear both, light linear both, assemble-layer 1.5s cubic-bezier(.6, 0, .2, 1) .2s backwards; animation-timeline: --hero, --hero, auto; }
+.scrub .beam { animation: ignition linear both, assemble-beam 1.5s cubic-bezier(.6, 0, .2, 1) .2s backwards; animation-timeline: --hero, auto; }
+.scrub .wave { animation: wave linear both, wave 1.5s cubic-bezier(.6, 0, .2, 1) .2s reverse backwards; animation-timeline: --hero, auto; }
+.scrub .gear-big { animation: gear-big linear both; }
+.scrub .gear-small { animation: gear-small linear both; }
+.scrub .chip-labels li { top: calc(var(--s) * 1.339); animation: label-rise linear both; }
+/* When each one plays. These come after the "animation" lines above, which would reset them */
+.scrub .hero-pin::before, .scrub :is(.hero-word:not(.step-word), .hero-copy, .hero-cue, .hero .lead > *, .caps, .chip-stage, .gear-big, .gear-small, .chip-labels li) { animation-timeline: --hero; }
+.scrub :is(.chip-stage, .beam, .gear-big, .gear-small) { animation-range: contain, normal; }
+.scrub .hero-pin::before, .scrub :is(.hero-word, .caps, .wave) { animation-range: contain 0% contain 25%, normal; }
+.scrub .hero :is(.hero-rays, .hero-actions) { animation-range: normal, contain 0% contain 25%; }
+.scrub .chip { animation-range: normal, normal, contain 0% contain 25%, normal; }
+.scrub :is(.hero-copy, .hero-cue, .hero .lead > *) { animation-range: contain 0% contain 10%; }
+.scrub :is(.layer, .chip-labels li) { --lift: contain calc(var(--d) / 5.6 * 100%) contain calc((1 + var(--d)) / 5.6 * 100%); animation-range: var(--lift), normal; } /* the lid first */
+.scrub .chip .layer-lid { animation-range: var(--lift), contain, normal; }
+.scrub .layer { transition: box-shadow .4s; box-shadow: inset 0 0 0 var(--s) rgba(var(--bg-rgb), 0); }
+.scrub .chip-labels :is(li > *, li::before) { transition: opacity .3s; }
+.scrub .stepping .layer:not(.on) { box-shadow: inset 0 0 0 var(--s) rgba(var(--bg-rgb), .52); }
+.scrub .stepping .chip-labels li:not(.on) > *, .scrub .stepping .chip-labels li:not(.on)::before { opacity: .65; }
+.scrub .caps {
+  display: grid; grid-column: 1; grid-row: 1 / span 2; align-self: center;
+  list-style: none; margin: 0; padding: 0; pointer-events: none;
+  max-width: min(340px, 100% - var(--s) * .16 - 1rem); /* the split chip reaches into this column */
+}
+.caps li { grid-area: 1 / 1; align-self: end; opacity: 0; translate: 0 14px; transition: opacity .35s, translate .35s; }
+.caps li.on { opacity: 1; translate: none; }
+.caps li > b {
+  display: block;
+  font: 700 3.6rem/1.1 var(--display); color: transparent;
+  background: linear-gradient(180deg, var(--accent-2), var(--accent) 80%); -webkit-background-clip: text; background-clip: text;
+}
+.caps strong { display: block; font: 600 1.75rem/1.4 var(--display); color: var(--heading); margin: .15rem 0 .35rem; }
+.caps p { margin: 0; color: var(--ink-2); }
+.scrub .hero-cue {
+  display: block; position: absolute; left: 50%; translate: -50% 0; bottom: calc(1rem + var(--bar-h, 0px)); margin: 0;
+  font-size: .85rem; color: var(--muted); white-space: nowrap;
+}
+.hero-cue::after { content: "↓"; margin-left: .5em; color: var(--accent); }
+
+.eyebrow {
+  font-weight: 700;
+  color: var(--accent); margin-bottom: .5rem;
+}
+
+.btn {
+  display: inline-block; padding: .8rem 1.5rem; border-radius: 999px;
+  font-weight: 600; text-decoration: none;
+  transition: transform .2s, box-shadow .2s, background .2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primary {
+  background: var(--grad);
+  color: var(--on-grad);
+  box-shadow: 0 0 24px rgba(var(--a-rgb), .45);
+  position: relative;
+}
+.btn-primary::after { /* the glow that breathes */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 0 44px rgba(var(--a-rgb), .85); opacity: 0; animation: pulse 2.6s ease-in-out infinite;
+}
+.btn-primary:hover { box-shadow: 0 0 36px rgba(var(--a-rgb), .55); }
+.btn-ghost { border: 1px solid rgba(255, 200, 185, .4); color: var(--heading); }
+.btn-ghost:hover { border-color: var(--accent); background: rgba(var(--a-rgb), .08); }
+
+/* Two tapes crossing between the hero and the sections */
+.tapes { position: relative; z-index: 1; overflow: clip; padding: 2.4rem 0 2.8rem; background: var(--alt); }
+.tape { display: flex; position: relative; width: 104%; margin-left: -2%; }
+.tape p {
+  flex: none; margin: 0; padding: .5rem 0; white-space: pre;
+  font: 700 clamp(1.4rem, 3.2vw, 2.7rem)/1.4 var(--display); letter-spacing: .04em;
+  animation: marquee 60s linear infinite;
+}
+.tape i { font-style: normal; margin: 0 .6em; }
+.tape-fire {
+  z-index: 1; rotate: -1.6deg; color: #fff;
+  background: linear-gradient(90deg, #9e0505, #d62410 50%, #9e0505); box-shadow: 0 0 60px rgba(var(--a-rgb), .6);
+}
+.tape-fire i { color: #ffd08a; }
+.tape-line {
+  rotate: 1.6deg; margin-top: -1.1rem; border-block: 1px solid rgba(var(--a-rgb), .55);
+  color: transparent; -webkit-text-stroke: 1px rgba(var(--a-rgb), .9);
+}
+.tape-line p { animation-direction: reverse; }
+
+/* Sections: each has a giant outlined word drifting behind it and a large heading with a light passing over it */
+.section { position: relative; overflow: clip; padding: clamp(5rem, 11vw, 9rem) 0; }
+.section > .container { position: relative; z-index: 1; }
+.section.alt {
+  background:
+    radial-gradient(50% 420px at 100% 0, rgba(var(--a-rgb), calc(.3 * var(--wash))), transparent 70%),
+    radial-gradient(40% 520px at 0 100%, rgba(var(--b-rgb), calc(.14 * var(--wash))), transparent 70%), var(--alt);
+  border-block: 1px solid var(--line);
+}
+.bigword {
+  position: absolute; left: 0; top: .12em; margin: 0; white-space: nowrap; pointer-events: none;
+  font: 700 clamp(7.5rem, 25vw, 26rem)/1 var(--display);
+  color: transparent; -webkit-text-stroke: 2px rgba(var(--a-rgb), .32);
+}
+.section .eyebrow { font-size: 1.1rem; }
+.section :is(h1, h2) {
+  font-size: clamp(2.1rem, 5.4vw, 4rem); line-height: 1.35; padding-left: .1em; margin-left: -.1em; /* room for the tail of a j */
+  background: linear-gradient(100deg, var(--heading) 42%, var(--accent-2) 50%, var(--heading) 58%) 100% 0 / 300% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: sweep 3.6s ease-in-out .8s; /* once per visit to the heading: moving light in text costs a repaint per frame */
+}
+.section :is(h1, h2).offscreen { animation: none; }
+.section :is(h1, h2)::after {
+  content: ""; display: block; width: 120px; height: 5px; margin-top: .8rem; border-radius: 3px;
+  background: linear-gradient(90deg, #9e0505, var(--accent), var(--accent-2)); box-shadow: 0 0 24px rgba(var(--a-rgb), .7);
+}
+
+/* A row of cards that centers whatever is left over; main.js picks --cols from the number of cards */
+.flow { --gap: 1.25rem; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); margin-top: 2.5rem; }
+.flow > * { flex: 0 1 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); min-width: 0; }
+
+.cards { display: grid; gap: 1.25rem; grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 560px) { .cards { grid-template-columns: 1fr; } }
+.card {
+  position: relative;
+  overflow: hidden;
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.card::after { /* light running around the border on hover */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 2px; pointer-events: none;
+  background: conic-gradient(from var(--ga), transparent 55%, var(--accent) 78%, var(--accent-2) 92%, transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0; transition: opacity .3s ease;
+}
+.card:hover::after { opacity: 1; animation: gears 3s linear infinite; }
+.card::before { /* spotlight that follows the pointer; --mx/--my set in main.js */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(var(--a-rgb), .14), transparent 70%);
+  opacity: 0; transition: opacity .3s ease;
+}
+.card > * { position: relative; }
+.card:hover {
+  transform: perspective(900px) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg)) translateY(-6px); /* --tx/--ty set in main.js */
+  border-color: rgba(var(--a-rgb), .5);
+  box-shadow: 0 14px 40px -14px rgba(var(--a-rgb), .45);
+}
+.card:hover::before { opacity: 1; }
+.card p { color: var(--ink-2); }
+.card p:last-child { margin-bottom: 0; }
+.num { display: block; font: 700 2.6rem/1.2 var(--display); }
+.more { display: inline-block; margin-top: .75rem; font-weight: 700; text-underline-offset: .25em; }
+
+.cog { fill: none; stroke: rgba(var(--a-rgb), .75); stroke-width: .9; overflow: visible; animation: turn 60s linear infinite; }
+
+/* Team: ID badges with a hologram film sliding over the photo */
+.team > * { max-width: 300px; }
+.person { padding: .75rem .75rem 1.25rem; text-align: center; box-shadow: 0 24px 50px -24px rgba(var(--a-rgb), .55); }
+.photo {
+  display: grid; place-items: center; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 10px; margin-bottom: 1rem;
+  background: radial-gradient(60% 42% at 50% 40%, rgba(255, 130, 60, .5), transparent), linear-gradient(180deg, #5a0909, #14050a);
+}
+.photo > * { grid-area: 1 / 1; }
+.photo .cog { width: 125%; stroke: rgba(255, 150, 90, .55); animation-duration: 40s; }
+.photo .face { position: relative; width: 84%; align-self: end; fill: #1c0709; stroke: #ff8a5c; stroke-width: 1; filter: drop-shadow(0 0 12px rgba(255, 90, 50, .8)); }
+.photo img { position: relative; width: 100%; height: 100%; object-fit: cover; }
+.photo::before { /* scan lines and corner brackets */
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  --b: linear-gradient(#ffb27a 0 0) no-repeat;
+  background:
+    var(--b) 10px 10px / 22px 2px, var(--b) 10px 10px / 2px 22px,
+    var(--b) calc(100% - 10px) 10px / 22px 2px, var(--b) calc(100% - 10px) 10px / 2px 22px,
+    var(--b) 10px calc(100% - 10px) / 22px 2px, var(--b) 10px calc(100% - 10px) / 2px 22px,
+    var(--b) calc(100% - 10px) calc(100% - 10px) / 22px 2px, var(--b) calc(100% - 10px) calc(100% - 10px) / 2px 22px,
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(0, 0, 0, .14) 3px 4px);
+}
+.photo::after {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(115deg, transparent 32%, rgba(255, 205, 120, .4) 44%, rgba(255, 110, 80, .4) 52%, rgba(255, 170, 200, .25) 58%, transparent 68%);
+  animation: foil 6s ease-in-out calc(var(--i) * .5s) infinite;
+}
+.who h3 { margin-bottom: .2rem; }
+.who p { margin: 0; color: var(--muted); }
+.who a { font-size: .9rem; overflow-wrap: anywhere; }
+
+/* About: the headline lights up as it is scrolled through, then a line of energy runs down the missions */
+.section .statement { font-size: clamp(2.2rem, 6.6vw, 5.2rem); line-height: 1.4; background: none; animation: none; view-timeline: --say; }
+.fill {
+  background: linear-gradient(90deg, var(--heading) 55%, var(--accent-2)) no-repeat 0 0 / 100% 100%, linear-gradient(rgba(var(--a-rgb), .3) 0 0);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.about-grid { display: grid; gap: clamp(2.5rem, 6vw, 5rem); grid-template-columns: 1fr 1.1fr; align-items: start; margin-top: 3rem; }
+.about-text { position: sticky; top: calc(var(--header-h) + 2.5rem); }
+.about-text p { color: var(--ink-2); white-space: pre-line; }
+.about-text blockquote {
+  margin: 0 0 1.75rem; padding: .25rem 0 .25rem 1.25rem; border-left: 4px solid var(--accent); white-space: pre-line;
+  font: 600 clamp(1.25rem, 2.3vw, 1.7rem)/1.6 var(--display); color: var(--heading);
+}
+.about-grid h3 { font-size: 1.5rem; }
+.mission { list-style: none; margin: 0; padding: 0; position: relative; counter-reset: m; view-timeline: --mission; }
+.mission::before, .mission::after {
+  content: ""; position: absolute; left: 34px; top: 3rem; bottom: 3rem; width: 4px; border-radius: 2px; background: rgba(var(--a-rgb), .2);
+}
+.mission::after { background: linear-gradient(180deg, #9e0505, var(--accent), var(--accent-2)); box-shadow: 0 0 22px rgba(var(--a-rgb), .9); transform-origin: 0 0; }
+.mission li {
+  position: relative; z-index: 1; counter-increment: m; min-height: 8.5rem; padding: 1rem 0 1rem 6.25rem;
+  display: grid; align-items: center; font: 600 clamp(1.15rem, 2.1vw, 1.55rem)/1.6 var(--display); color: var(--heading);
+}
+.mission li::before {
+  content: counter(m); position: absolute; left: 0; top: calc(50% - 36px); width: 72px; height: 72px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 1.8rem; font-weight: 700; color: #fff;
+  background: var(--grad); border: 3px solid var(--accent-2); box-shadow: 0 0 40px rgba(var(--a-rgb), .85);
+}
+.stats {
+  list-style: none; margin: clamp(3rem, 7vw, 5rem) 0 0; padding: clamp(1.75rem, 4vw, 3rem) 1rem; border-radius: 28px; color: #fff;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 42%), 1fr)); gap: 2rem 1rem; text-align: center;
+  background: radial-gradient(70% 120% at 50% 130%, rgba(255, 150, 50, .55), transparent 70%), linear-gradient(120deg, #7c0404, #c81e0e);
+  box-shadow: 0 30px 80px -30px rgba(var(--a-rgb), .9);
+}
+.stats:empty { display: none; }
+.stats strong { display: block; font: 700 clamp(2.4rem, 6vw, 4.4rem)/1.25 var(--display); font-variant-numeric: tabular-nums; }
+.stats .todo { font-size: 1rem; }
+
+/* Services: panels that stack up while scrolling, hotter with each layer of the chip. Always dark, so white text works in both themes */
+.stack { --n: 4; list-style: none; margin: 3rem 0 0; padding: 0; display: grid; gap: 1.5rem; view-timeline: --stack; }
+.panel {
+  position: relative; overflow: hidden; border-radius: 28px; color: #fff;
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 1.5rem;
+  min-height: min(68svh, 540px); padding: clamp(1.5rem, min(4.5vw, 6svh), 4rem) clamp(1.5rem, 4.5vw, 4rem);
+  border: 1px solid rgba(255, 180, 150, .28); box-shadow: 0 -18px 50px rgba(0, 0, 0, .4);
+  background: radial-gradient(50% 80% at var(--spot, 76% 50%), rgba(255, 130, 50, .42), transparent 72%), linear-gradient(120deg, var(--from), var(--to));
+  transform-origin: 50% 0;
+}
+.panel:nth-child(1) { --from: #17060a; --to: #430a0c; }
+.panel:nth-child(2) { --from: #330709; --to: #6d0708; }
+.panel:nth-child(3) { --from: #5c0506; --to: #940a07; }
+.panel:nth-child(4) { --from: #8a0404; --to: #cf210f; }
+.panel .num { font-size: clamp(3rem, min(11vw, 15svh), 8.5rem); line-height: 1.1; color: transparent; -webkit-text-stroke: 2px #ffb27a; }
+.panel h3 { color: #fff; font-size: clamp(1.7rem, 3.7vw, 2.9rem); }
+.panel p { margin: 0; color: #ffe6de; font-size: clamp(1rem, 1.5vw, 1.2rem); }
+.panel-art { --s: min(290px, 25vw); display: grid; grid-template-columns: 100%; place-items: center; height: calc(var(--s) * 1.2); }
+.panel-art > * { grid-area: 1 / 1; }
+.panel-art .cog { width: calc(var(--s) * 1.75); stroke: rgba(255, 170, 110, .8); transform: rotateX(58deg); animation: flat 60s linear infinite; }
+.slab {
+  --a: -45deg; width: var(--s); height: var(--s); translate: 0 -9%;
+  transform: rotateX(58deg) rotateZ(var(--a)); transform-style: preserve-3d; animation: flat 26s linear infinite reverse;
+}
+.slab .layer { --h: 0px; --t: 16px; inset: 0; animation: none; }
+
+/* AI tools: the logos orbit a core, held by beams of energy */
+.tools-title { margin: clamp(4rem, 9vw, 7rem) 0 1.5rem; font-size: clamp(1.6rem, 3.6vw, 2.6rem); text-align: center; }
+.forge { display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: 1.5rem 3rem; }
+.orbit { --r: min(200px, 34vw); display: grid; place-items: center; height: calc(var(--r) * 1.75); perspective: 1000px; }
+.plane {
+  position: relative; width: calc(var(--r) * 2); height: calc(var(--r) * 2); border-radius: 50%;
+  transform: rotateX(60deg); transform-style: preserve-3d;
+  border: 2px solid rgba(var(--a-rgb), .7); box-shadow: 0 0 50px rgba(var(--a-rgb), .5), inset 0 0 70px rgba(var(--a-rgb), .45);
+  background: repeating-radial-gradient(circle, transparent 0 12.4%, rgba(var(--a-rgb), .4) 12.6% 12.9%), radial-gradient(circle, rgba(var(--b-rgb), .55), transparent 62%);
+}
+.arm { position: absolute; inset: 0; transform-style: preserve-3d; rotate: var(--a); animation: orbit 40s linear infinite; }
+.arm::before {
+  content: ""; position: absolute; left: calc(50% - 2px); top: 0; width: 4px; height: 50%;
+  background: linear-gradient(180deg, var(--accent-2), rgba(var(--a-rgb), .1)); box-shadow: 0 0 14px rgba(var(--b-rgb), .8);
+}
+.planet, .core { position: absolute; display: grid; place-items: center; border-radius: 50%; }
+.planet {
+  --d: min(72px, var(--r) * 4.4 / var(--n)); /* smaller when many of them share the ring */
+  left: calc(50% - var(--d) / 2); top: calc(var(--d) / -2); width: var(--d); height: var(--d); background: #fff;
+  border: 3px solid #ff8a5c; box-shadow: 0 0 34px rgba(var(--a-rgb), .9);
+  transform: translateZ(38px) rotateZ(calc(-1 * var(--a))) rotateX(-60deg); animation: face 40s linear infinite;
+}
+.core { inset: calc(50% - 50px); transform: translateZ(56px) rotateX(-60deg); }
+.core .brand-mark { width: 100px; height: 100px; border-radius: 28px; font-size: 2.6rem; box-shadow: 0 0 80px rgba(var(--b-rgb), .9), 0 0 30px rgba(var(--a-rgb), 1); }
+.tools { list-style: none; margin: 0; padding: 0; } /* grid comes from .cards */
+.tools > :last-child:nth-child(odd) { grid-column: 1 / -1; } /* no gap beside a lone last card */
+.badge { position: relative; overflow: hidden; border: 1px solid var(--line); display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; margin-bottom: 1rem; background: #fff; }
+.badge, .planet { font: 700 1.6rem/1 var(--display); color: #9e0505; }
+.badge img, .planet img { position: absolute; inset: 0; width: 100%; height: 100%; padding: 17%; object-fit: contain; background: #fff; border-radius: inherit; } /* white, so a logo of any color shows in both themes */
+.tool h4 { font: 600 1.1rem/1.4 var(--display); color: var(--heading); margin: 0 0 .35rem; }
+.tool p { font-size: .95rem; color: var(--muted); text-wrap: pretty; }
+
+/* Projects: large pictures with the text on them, so the text is light in both themes. Chip photos stand in for missing pictures */
+.gallery { width: min(1120px, 100% - 2.5rem); margin-inline: auto; position: relative; z-index: 1; }
+.project {
+  position: relative; overflow: hidden; border-radius: 24px; min-height: 430px; padding: 1.5rem; color: #fff;
+  display: flex; flex-direction: column; justify-content: space-between;
+  border: 1px solid rgba(255, 180, 150, .3); box-shadow: 0 30px 70px -30px rgba(var(--a-rgb), .9);
+}
+.shot { position: absolute; inset: 0; background: url(images/chip-die.jpg) center / cover; }
+.project:nth-child(3n + 2) .shot { background-image: url(images/chip-board.jpg); }
+.project:nth-child(3n) .shot { background-image: url(images/chip-pins.jpg); }
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.project::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(20, 3, 5, .96) 12%, rgba(40, 4, 6, .7) 48%, rgba(90, 5, 5, .15)); }
+.project > .num, .project-copy { position: relative; z-index: 1; }
+.project > .num { font-size: clamp(3.2rem, 7vw, 6rem); line-height: 1.1; text-shadow: 0 0 40px rgba(0, 0, 0, .8); }
+.project h3 { color: #fff; font-size: clamp(1.3rem, 2.3vw, 1.9rem); }
+.project p { margin: 0; color: #ffe6de; }
+.project .more { color: #ffb98f; }
+.tag { display: inline-block; margin-bottom: .75rem; font-size: .9rem; color: #ffc9a0; }
+.project .todo, .stats .todo { background: rgba(40, 20, 0, .75); color: #fcd34d; border-bottom-color: #f59e0b; } /* these sit on dark pictures in the light theme too */
+
+/* News: a glowing timeline */
+.news-list { list-style: none; margin: 3rem 0 0; padding: 0; display: grid; gap: 1.5rem; position: relative; view-timeline: --news; }
+.news-list::before {
+  content: ""; position: absolute; left: 178px; top: 0; bottom: 0; width: 4px; border-radius: 2px; transform-origin: 0 0;
+  background: linear-gradient(180deg, var(--accent-2), var(--accent), #9e0505); box-shadow: 0 0 22px rgba(var(--a-rgb), .8);
+}
+.news-list li { position: relative; display: grid; grid-template-columns: 150px 1fr; gap: 60px; align-items: center; }
+.news-list li::before {
+  content: ""; position: absolute; left: 169px; top: calc(50% - 11px); width: 22px; height: 22px; border-radius: 50%; z-index: 1;
+  background: #fff; border: 5px solid var(--accent); box-shadow: 0 0 26px rgba(var(--a-rgb), 1);
+}
+.when { text-align: right; color: var(--muted); }
+.when b { display: block; font: 700 clamp(3rem, 6vw, 4.6rem)/1.1 var(--display); color: var(--accent); }
+.news-list .card { grid-column-end: -1; display: flex; flex-wrap: wrap; gap: 1.25rem 1.75rem; align-items: center; padding: clamp(1.25rem, 3vw, 2rem); }
+.news-list .card img { flex: 1 1 220px; max-width: 280px; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; }
+.news-list .card > div { flex: 3 1 260px; }
+.news-list h3 { font-size: clamp(1.2rem, 2.2vw, 1.6rem); }
+
+/* Contact: meshing gears behind the text, drawn like the ones behind the chip (shapes, positions and speeds come from main.js) */
+.contact { display: flex; align-items: center; min-height: calc(100svh - var(--header-h)); padding-block: clamp(3rem, 6vw, 5rem); border-top: 1px solid var(--line); }
+.contact h1, .section.contact h2 { font-size: clamp(2.3rem, 4.5vw, 4rem); max-width: 9.5em; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 2rem; }
+.contact-actions .btn { font-size: 1.15rem; padding: .9rem 1.9rem; }
+.contact .btn-ghost { background: rgba(var(--bg-rgb), .9); }
+
+.scene { position: absolute; inset: 0; overflow: clip; --u: max(.242vw, .45svh); background: linear-gradient(100deg, var(--bg) 30%, #2a070a); }
+[data-theme="light"] .scene { background: linear-gradient(100deg, var(--bg) 30%, #f3d9d2); }
+.scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(var(--bg-rgb), .8) 18%, rgba(var(--bg-rgb), .7) 40%, rgba(var(--bg-rgb), .2) 60%, transparent 74%); } /* the text stays readable */
+.train { position: absolute; left: 82%; top: 50%; }
+.wheel { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); }
+.wheel svg { position: absolute; width: calc(2 * var(--half) * var(--u)); height: calc(2 * var(--half) * var(--u)); left: calc(-1 * var(--half) * var(--u)); top: calc(-1 * var(--half) * var(--u)); }
+
+/* contact.html */
+.channels { padding-block: clamp(3rem, 7vw, 6rem); }
+main > .contact:first-child { min-height: min(100svh - var(--header-h), 760px); border-top: 0; }
+.contact-list { margin: 1.5rem 0 0; border-top: 1px solid var(--line); }
+.contact-list > div { display: grid; grid-template-columns: minmax(150px, 1fr) 3fr; gap: .25rem 2rem; align-items: baseline; padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+.contact-list dt { display: flex; align-items: baseline; gap: .7rem; font: 600 1.15rem/1.6 var(--display); color: var(--accent); }
+.contact-list svg { width: 24px; height: 24px; flex: none; align-self: center; }
+.contact-list dd { margin: 0; font-size: clamp(1.1rem, 1.9vw, 1.4rem); line-height: 1.7; color: var(--heading); overflow-wrap: anywhere; }
+.contact-list a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: .25em; }
+.contact-list a:hover { color: var(--accent); }
+
+.site-footer { display: flow-root; position: relative; overflow: clip; background: var(--footer); color: var(--muted); border-top: 1px solid var(--line); font-size: .95rem; padding-top: 2.5rem; text-align: center; }
+.footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; }
+.footer-inner .brand { margin: 0; text-align: left; }
+.footer-inner ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; }
+.footer-inner li a { display: block; padding: .4rem .7rem; color: var(--ink-2); text-decoration: none; }
+.footer-inner li a:hover { color: var(--accent); }
+.footer-word {
+  margin: calc(.5rem - .2em) 0 calc(1.5rem - .39em); pointer-events: none; padding: .1em 0 .17em; white-space: nowrap; user-select: none; font: 700 min(155vw / var(--len, 9), 21rem)/1.1 var(--display);
+  background: linear-gradient(180deg, rgba(var(--a-rgb), .75) 12%, rgba(var(--a-rgb), .06) 76%); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.copyright { position: relative; margin: 1.5rem 0 0; padding: 0 1.25rem; color: var(--ink-2); }
+.motion-btn {
+  min-height: 44px; padding: .4rem 1.1rem; border-radius: 999px; border: 1px solid var(--line); background: transparent;
+  color: var(--ink-2); font: 600 .95rem/1.4 var(--text); cursor: pointer;
+}
+.motion-btn:hover { background: var(--hover); color: var(--heading); }
+:root:not([data-motion="full"]) .site-footer { padding-bottom: 4.5rem; } /* clear of the button below */
+:root:not([data-motion="full"]) .motion-btn { /* animations are off: offer them from anywhere on the page */
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 40; background: var(--grad); color: #fff; border-color: rgba(255, 200, 170, .5); box-shadow: 0 8px 30px rgba(var(--a-rgb), .6);
+}
+
+/* Logo from data.js: always on a white plate, so a dark or colored logo reads in both themes */
+.brand-mark.logo { width: auto; min-width: 42px; max-width: 132px; padding: 4px; background: #fff; }
+@media (min-width: 1140px) and (max-width: 1240px) { .site-header .brand-mark.logo { max-width: 84px; } } /* the full menu is tight here */
+.site-header nav a { white-space: nowrap; }
+.brand-mark img { display: block; max-width: 100%; height: 34px; object-fit: contain; }
+.core .brand-mark.logo { width: 100px; max-width: none; padding: 12px; }
+.core .brand-mark img { width: 100%; height: 100%; }
+.layer-lid b img { display: block; width: calc(var(--s) * .56); height: calc(var(--s) * .56); object-fit: contain; }
+
+/* Effects driven by the scroll position. Browsers without scroll timelines keep the finished look above */
+@supports (animation-timeline: view()) {
+  .bigword { animation: drift linear both; animation-timeline: view(); }
+  .fill { animation: fill linear both; animation-timeline: --say; animation-range: entry 40% cover 46%; }
+  .mission::after { animation: grow linear both; animation-timeline: --mission; animation-range: cover 25% cover 68%; }
+  .mission li { animation: ignite linear both; animation-timeline: view(); animation-range: cover 10% cover 34%; }
+  .news-list::before { animation: grow linear both; animation-timeline: --news; animation-range: cover 10% cover 60%; }
+  @media (min-height: 620px) {
+    [data-motion="full"] .panel { position: sticky; top: min(var(--header-h) + 1rem + var(--i) * 12px, 100svh - var(--h, 0px) - 1rem); } /* --h set in main.js: a panel taller than the screen shows its end before the next one covers it */
+    .panel:not(:last-child) {
+      animation: sink linear both; animation-timeline: --stack;
+      animation-range: exit-crossing calc(var(--i) / var(--n) * 100%) exit-crossing calc((var(--i) + 1) / var(--n) * 100%);
+    }
+    /* Project gallery moved sideways by scrolling down */
+    [data-motion="full"] .pan { padding: 0; height: calc(100svh + min(var(--n), 8) * 45svh); view-timeline: --pan; }
+    [data-motion="full"] .pan .pan-pin {
+      position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); container-type: inline-size; overflow: clip;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    [data-motion="full"] .pan .bigword { animation-timeline: --pan; }
+    [data-motion="full"] .pan h2 { font-size: clamp(1.9rem, 4.4vw, 3.2rem); margin: 0 0 0 -.1em; }
+    [data-motion="full"] .pan .gallery {
+      flex-wrap: nowrap; justify-content: flex-start; width: max-content; margin: 1.5rem 0 0; padding-inline: max(1.25rem, (100cqw - 1120px) / 2);
+      animation: pan linear both; animation-timeline: --pan; animation-range: contain 0% contain 100%;
+    }
+    [data-motion="full"] .pan .project { flex: none; width: min(82cqw, 780px); height: min(56svh, 540px); min-height: 0; padding: clamp(1.25rem, 3.5svh, 2.5rem) clamp(1.25rem, 3vw, 2.5rem); }
+    [data-motion="full"] .pan .project .num { font-size: clamp(2.6rem, 10svh, 6rem); }
+    [data-motion="full"] .pan .shot { inset: 0 -12%; animation: slide linear both; animation-timeline: --pan; }
+  }
+}
+.offscreen, .offscreen *, .offscreen *::before, .offscreen *::after { animation-play-state: paused !important; }
+
+/* Scroll reveal: main.js adds .reveal, then .in when the element enters the viewport */
+.reveal {
+  opacity: 0;
+  transform: perspective(900px) translateY(70px) rotateX(-22deg) scale(.94);
+  transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1), clip-path .8s cubic-bezier(.6, 0, .2, 1);
+}
+h2.reveal { transform: none; clip-path: inset(-20% 100% -20% 0); }
+.reveal.in { opacity: 1; transform: none; }
+h2.reveal.in { clip-path: inset(-20% 0 -20% 0); }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes shimmer {
+  to { background-position: 200% center; }
+}
+@keyframes chip-in { from { opacity: 0; } }
+@keyframes chip-float { to { transform: translateY(-10px); } }
+@keyframes explode { from { transform: translateZ(calc(var(--s) * var(--z0))); } }
+/* Scroll scene: "opening" is the first quarter, the chip turns once over the whole scene */
+@keyframes assemble { from { --hz: -200deg; translate: 0 var(--down); scale: 1; } }
+@keyframes assemble-layer { from { transform: translateZ(var(--h)); } }
+@keyframes assemble-beam { from { transform: rotateZ(calc(45deg - var(--hz))) rotateX(-90deg); opacity: 1; } }
+@keyframes chip-open { from { scale: 1.15; } to { translate: 0 var(--down); } }
+@keyframes spin { to { transform: rotateX(var(--rx)) rotateZ(calc(315deg + var(--hz))); } }
+@keyframes ignition { /* keeps facing the viewer while the chip turns */
+  0% { transform: rotateZ(calc(45deg - var(--hz))) rotateX(-90deg) scaleY(0); opacity: 0; }
+  25% { transform: rotateZ(calc(-45deg - var(--hz))) rotateX(-90deg) scaleY(1); opacity: 1; }
+  100% { transform: rotateZ(calc(-315deg - var(--hz))) rotateX(-90deg) scaleY(1); opacity: 1; }
+}
+@keyframes wave {
+  0% { transform: rotateX(var(--rx)) scale(.7); opacity: 0; }
+  12.5%, 87.5% { opacity: .44; } 25%, 75% { opacity: .75; } 50% { opacity: 1; }
+  100% { transform: rotateX(var(--rx)) scale(3.7); opacity: 0; }
+}
+@keyframes light { /* the band on the lid goes back and forth with the turn */
+  0% { background-position: calc(50% - sin(var(--hz)) * 90%) 0, center; animation-timing-function: ease-out; }
+  25% { background-position: calc(50% - cos(var(--hz)) * 90%) 0, center; animation-timing-function: ease-in; }
+  50% { background-position: calc(50% + sin(var(--hz)) * 90%) 0, center; animation-timing-function: ease-out; }
+  75% { background-position: calc(50% + cos(var(--hz)) * 90%) 0, center; animation-timing-function: ease-in; }
+  100% { background-position: calc(50% - sin(var(--hz)) * 90%) 0, center; }
+}
+@keyframes gear-big { to { transform: rotate(180deg); } }
+@keyframes gear-small { to { transform: rotate(-345deg); } }
+@keyframes label-rise { from { opacity: 0; translate: 0 calc(-1 * sin(var(--rx)) * var(--s) * var(--z0)); } to { translate: 0 calc(-1 * sin(var(--rx)) * var(--h)); } }
+@keyframes word { 0% { opacity: 1; scale: 1; } 57% { opacity: 0; } 100% { opacity: 0; scale: 1.25; } }
+@keyframes rays { from { opacity: .5; } to { translate: 0 var(--rise); } }
+@keyframes follow { to { translate: 0 var(--rise); } }
+@keyframes drop { to { translate: 0 var(--bar-h, 0px); } } /* the draft bar has scrolled away */
+@keyframes gone { to { opacity: 0; } }
+@keyframes turn { to { transform: rotate(360deg); } } /* not "rotate": on an SVG that runs on the processor, not the graphics chip */
+@keyframes gears { to { --ga: 360deg; } }
+@keyframes beam { to { transform: translateY(-40px); } }
+@keyframes shine { 0% { transform: translateX(var(--from)); } 45%, 100% { transform: translateX(var(--to)); } }
+@keyframes marquee { to { transform: translateX(-100%); } }
+@keyframes sweep { to { background-position: 0 0; } }
+@keyframes foil { 0% { transform: translateX(-110%); } 45%, 100% { transform: translateX(110%); } }
+@keyframes flat { from { transform: rotateX(58deg) rotateZ(var(--a, 0deg)); } to { transform: rotateX(58deg) rotateZ(calc(var(--a, 0deg) + 360deg)); } }
+@keyframes orbit { from { rotate: var(--a); } to { rotate: calc(var(--a) + 360deg); } }
+@keyframes face { from { transform: translateZ(38px) rotateZ(calc(-1 * var(--a))) rotateX(-60deg); } to { transform: translateZ(38px) rotateZ(calc(-1 * var(--a) - 360deg)) rotateX(-60deg); } }
+@keyframes drift { from { transform: translateX(24vw); } to { transform: translateX(-46vw); } }
+@keyframes fill { from { background-size: 0% 100%, auto; } to { background-size: 100% 100%, auto; } }
+@keyframes grow { from { transform: scaleY(0); } }
+@keyframes fire { from { opacity: 0; } }
+@keyframes ignite { from { opacity: .22; } }
+@keyframes sink { to { transform: scale(calc(1 - (var(--n) - 1 - var(--i)) * .035)); filter: brightness(.5); } }
+@keyframes pan { to { transform: translateX(min(0px, 100cqw - 100%)); } }
+@keyframes slide { from { transform: translateX(-8%); } to { transform: translateX(8%); } }
+@keyframes read { to { transform: scaleX(1); } }
+@keyframes pulse { 50% { opacity: 1; } }
+@keyframes label-in { from { opacity: 0; transform: translateX(-8px); } }
+
+@media (max-width: 1199px) { .site-nav a { padding-inline: .65rem; } }
+@media (max-width: 1139px) { /* brand + menu + two buttons need ~1100px in English (the wider language), plus slack for wider fonts */
+  .nav-toggle { display: block; }
+  .nav-toggle { order: 1; } /* phones: menu button at the far right, after the language and theme buttons */
+  .site-nav {
+    display: none;
+    position: absolute; left: 0; right: 0; top: 100%;
+    background: var(--panel); border-bottom: 1px solid var(--line);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, var(--menu-shadow, .4));
+    /* seven items outgrow a landscape phone, so the menu scrolls on its own */
+    max-height: calc(100vh - var(--header-h));
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+  }
+  .site-nav.open { display: block; }
+  .site-nav a:not(.nav-cta)::after { display: none; } /* the line would run across the whole menu */
+  .site-nav a:not(.nav-cta):hover { background: var(--hover); }
+  .site-nav ul { flex-direction: column; align-items: stretch; padding: .75rem 1.25rem 1.25rem; }
+}
+@media (max-width: 560px) { /* phones: the language and theme buttons need the room; the hero repeats the university name */
+  .brand-text small { display: none; }
+}
+@media (max-width: 359px) { .brand-text { display: none; } } /* smallest phones keep only the mark; the link has an aria-label */
+@media (max-width: 860px) {
+  .about-grid, .forge { grid-template-columns: 1fr; }
+  .about-text { position: static; }
+  .hero-pin::after { background: rgba(var(--bg-rgb), .6); }
+}
+
+@media (max-width: 1000px) { .team > * { flex-basis: calc((100% - var(--gap)) / 2); } }
+@media (max-width: 700px) {
+  .gallery > * { flex-basis: 100%; }
+  .panel { --spot: 50% 20%; grid-template-columns: minmax(0, 1fr); align-content: center; gap: .5rem; border-radius: 22px; }
+  .panel-art { --s: min(170px, 24svh); order: -1; height: calc(var(--s) * 1.02); }
+  .panel .num { font-size: 3rem; -webkit-text-stroke-width: 1.5px; }
+  .news-list::before { left: 8px; }
+  .news-list li { grid-template-columns: 1fr; gap: .5rem; padding-left: 38px; }
+  .news-list li::before { left: -1px; top: 1.1rem; }
+  .when { text-align: left; }
+  .when b { display: inline; font-size: 2.6rem; margin-right: .2em; }
+  .mission li { padding-left: 5.25rem; min-height: 7rem; }
+  .mission li::before { width: 60px; height: 60px; top: calc(50% - 30px); font-size: 1.5rem; }
+  .mission::before, .mission::after { left: 28px; }
+  .footer-inner { flex-direction: column; }
+  .contact-list > div { grid-template-columns: 1fr; padding: 1.1rem 0; }
+}
+@media (max-width: 1023px) and (orientation: portrait) { /* contact: the text on top, the gears clear below it */
+  .contact { align-items: flex-start; padding-bottom: 46svh; }
+  main > .contact:first-child { min-height: 0; }
+  .train { left: 74%; top: calc(100% - 25svh); }
+  .scene::after { background: linear-gradient(rgba(var(--bg-rgb), .8) calc(100% - 54svh), rgba(var(--bg-rgb), .2) calc(100% - 38svh), transparent calc(100% - 28svh)); }
+}
+@media (max-width: 560px) { /* phones: people and tools stay compact, picture beside the text */
+  .team { gap: .75rem; }
+  .team > * { flex-basis: 100%; max-width: none; }
+  .person { display: grid; grid-template-columns: 84px 1fr; column-gap: 1rem; align-items: center; text-align: left; padding: .75rem; }
+  .photo { margin: 0; }
+  .tools { gap: .75rem; }
+  .tool { display: grid; grid-template-columns: 56px 1fr; column-gap: .75rem; align-items: start; padding: 1rem 1.25rem; }
+  .badge { grid-row: span 2; margin: .25rem 0 0; }
+  .tool h4 { margin-bottom: .15rem; }
+}
+
+@media (max-width: 1099px) { /* smaller chip and headline so both columns still fit */
+  .chip { --s: 130px; }
+  .hero h1 { font-size: clamp(2.3rem, 5vw, 4rem); }
+}
+@media (max-width: 860px) { /* stack: chip above the copy */
+  .hero-pin { --glow-x: calc(50% - 75px); --glow-y: 230px; }
+  .hero-inner { grid-template-columns: 1fr; }
+  .chip { --s: 150px; grid-area: auto; order: -1; justify-self: center; margin-bottom: 1.5rem; }
+}
+@media (max-width: 1023px) { /* scroll scene, stacked: text at the bottom, room for the closed chip above it */
+  .scrub .hero-pin {
+    --s: min(300px, 36vw, (100svh - 430px) / 1.81);
+    --rest-y: calc(var(--s) * .75);
+    --open-y: calc(var(--pin-h) - (100svh - var(--header-h)) / 2 - 125px); /* midway between the header and the caption (about 250px with the buttons) */
+  }
+  .scrub .hero-pin::after { background: linear-gradient(0deg, rgba(var(--bg-rgb), .9) 30%, transparent 75%); }
+  .scrub .hero-word { top: 1rem; }
+  .scrub .hero-inner { grid-template: 1fr auto auto / 1fr; padding: calc(var(--s) * 1.38) 0 calc(1.5rem + var(--bar-h, 0px)); }
+  .scrub .hero-copy { grid-row: 1; }
+  .scrub .hero .lead { grid-area: 2 / 1; margin-top: .5rem; }
+  .scrub .hero-actions { grid-area: 3 / 1; }
+  .scrub .caps { align-self: end; max-width: 480px; }
+  .scrub .hero-cue { display: none; }
+}
+@media (min-width: 1024px) and (max-width: 1199px) { .scrub .hero-actions .btn { padding-inline: 1.1rem; } } /* both buttons on one row in English */
+@media (max-width: 600px) {
+  .scrub .hero-pin { --s: min(46vw, (100svh - 430px) / 1.81); }
+  .scrub .hero-actions { flex-wrap: nowrap; }
+  .scrub .hero-actions .btn { padding-inline: 1rem; white-space: nowrap; }
+}
+@media (max-width: 700px) and (min-height: 620px) { [data-motion="full"] .pan .project { height: min(62svh, 540px); } }
+@media (max-width: 400px) { .scrub .hero-actions .btn { padding-inline: .8rem; font-size: .9rem; } }
+@media (max-width: 600px), (max-width: 1023px) and (max-height: 800px) { /* compact captions, clear of the chip above them */
+  .caps li > b { font-size: 2.3rem; }
+  .caps strong { font-size: 1.35rem; margin: 0 0 .2rem; }
+  .caps p { font-size: .95rem; line-height: 1.6; }
+}
+@media (max-width: 600px) {
+  .hero-pin { --glow-x: 50%; --glow-y: 164px; }
+  .chip { --s: 110px; width: calc(var(--hw) * 2); }
+  .chip-labels { display: none; }
+}
+@media (max-width: 860px) and (max-height: 500px) and (orientation: landscape) {
+  /* landscape phones: keep the chip beside the headline so the first screen isn't only the chip */
+  .hero-pin { --glow-x: calc(100% - 99px); --glow-y: 50%; }
+  .hero-inner { grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.5rem; padding-block: 2rem; }
+  .chip { --s: 110px; grid-column: 2; grid-row: 1 / span 3; order: 0; width: calc(var(--hw) * 2); margin: 0; }
+  .chip-labels { display: none; }
+  .hero h1 { font-size: 2.2rem; }
+}
+
+/* Motion off: data-motion is set by the <head> script from the button on the page or the system setting */
+:root:not([data-motion="full"]) { scroll-behavior: auto; }
+:root:not([data-motion="full"]) *, :root:not([data-motion="full"]) *::before, :root:not([data-motion="full"]) *::after { animation: none !important; transition: none !important; }
